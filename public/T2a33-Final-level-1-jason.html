@@ -3,11 +3,10 @@
    // global variables here
    let myGlobalX = 0
    let myClock
-   let myGravity = 0.03
-   let myJump = -40;
-   let myHorizontalJump = 5;
-   let myVertical;
-   let myHorizontal;
+   let myGravity = 0.5;
+   let myJump = -15;
+   let myVelocity = 0;
+   let myOnGround = false;
 
 
    // global functions here
@@ -36,10 +35,15 @@ function myCheckHit(){
       document.getElementById('myPlayer').style.left = '20px'
    }   
    
-   if ( myHitOther('myPlayer','myWall02') ){
-       //alert('you lose')
-      document.getElementById('myPlayer').style.left = '20px'
-   }   
+  if (myHitOther('myPlayer','myWall02')){
+
+   if (myVelocity >= 0){
+      document.getElementById('myPlayer').style.top = '320px';
+      myVelocity = 0;
+      myOnGround = true;
+   }
+}
+
    
 
 
@@ -65,26 +69,49 @@ function myWASD() {
       parseInt(document.getElementById('myPlayer').style.top) + 10 + 'px'
    }
 
-   if (event.key == 'w') {  // w = go up
-      document.getElementById('myPlayer').style.top =
-      parseInt(document.getElementById('myPlayer').style.top) - 10 + 'px'
-   }
-
    if (event.key == 'a') {  // a = go left
       document.getElementById('myPlayer').style.left =
       parseInt(document.getElementById('myPlayer').style.left) - 10 + 'px'
    }
+   
+   if (event.key == ' ' && myOnGround == true){
+         myVelocity = myJump;
+         myOnGround = false;
+      }
+   myCheckHit()
+ }
 
+function myDoGravity(){
+
+   let player = document.getElementById('myPlayer');
+
+   myVelocity = myVelocity + myGravity;
+
+   player.style.top =
+      parseInt(player.style.top) + myVelocity + 'px';
+
+   myOnGround = false;
+
+   myCheckHit();
 }
 
+function myAuto(){
+
+      clearInterval(myClock);
+
+      myClock = setInterval(function(){
+         myDoGravity();
+      }, 30);
+   }
 
 </script>
 
-<body id="myBody" style="background-repeat:repeat; background-size: 80%" background="https://cdn.mos.cms.futurecdn.net/4ucddmnJvEmybbdtndwgk-1920-80.jpg"   onkeydown="{
+<body id="myBody"
+      onload="myAuto()"
+      onkeydown="myWASD()"
+      style="background-repeat:repeat; background-size:80%"
+      background="https://cdn.mos.cms.futurecdn.net/4ucddmnJvEmybbdtndwgk-1920-80.jpg">
 
-  myWASD()
-  myCheckHit()     // checks for all collisions
-}">
 
 
 <h1 align=center><font color=red>t2a24-maze-fred.html</font></h1>
@@ -117,7 +144,5 @@ function myWASD() {
 
 <img id="myPlayer" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnd9eh0rRAERWMAsGH0DYnDydarC1Sal6z1XVqRJxA7MzL77MD08cgzax8JQrMfwf_TSs6quRAxFLGA2PAc6WP0k4e3SQ2zECZc9FNgpgO&s=10"  style="position:absolute; width:100px; height:80px; left: 50px; top:190px;">
 <img id="myWall01" src="https://images.photowall.com/products/52172/red-brick-wall.jpg?h=699&q=85"  style="position:absolute; width:10px; height:200px; left:350px; top:90px;">
-<img id="myWall02" src="https://torlys.com/wp-content/uploads/2025/09/HCU-EXPP312-A-scaled.jpg"  style="position:absolute; width:200px; height:10px; left:500px; top:400px;">
+<img id="myWall02" src="https://torlys.com/wp-content/uploads/2025/09/HCU-EXPP312-A-scaled.jpg"  style="position:absolute; width:200px; height:10px; left:10px; top:400px;">
 <img id="myGoal" src="https://digital.loblaws.ca/PCX/20043212001_KG/en/1/20043212001_en_front_250.png"  style="position:absolute; width:100px; height:80px; left:800px; top:400px;">
-
-
