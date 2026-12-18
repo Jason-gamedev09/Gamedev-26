@@ -1,13 +1,23 @@
+<body id="myBody" style="background-repeat:repeat; background-size: 80%" background="https://wallpapers.com/images/hd/star-wars-landscape-2560-x-1440-sz9srydp6745fir6.jpg" onload="{myAuto()}" onclick="{
+
+      document.getElementById('myImg01').style.top = parseInt(document.getElementById('myImg01').style.top) + myJump + 'px'
+
+      myDoGravity()
+}">
+
+<h1 align=center><font color=red>t2a29-flappy-fred.html</font></h1>
+
+
 <script>
 
    // global variables here
    let myGlobalX = 0
    let myClock
-   let myGravity = 0.5;
-   let myJump = -15;
-   let myVelocity = 0;
-   let myOnGround = false;
-
+   let myGravity = 0.03
+   let myJump = -40;
+   let myHorizontalJump = 5;
+   let myVertical;
+   let myHorizontal;
 
    // global functions here
 function myHitOther(my1,my2){
@@ -27,94 +37,58 @@ function myHitOther(my1,my2){
    }
 }
 
+function myDoGravity(){
+     myVertical = parseInt(document.getElementById('myImg01').style.top) + 2
+     myHorizontal = parseInt(document.getElementById('myImg01').style.left) 
+     document.getElementById('myImg01').style.left = myHorizontal + myHorizontalJump
+     document.getElementById('myImg01').style.top = myVertical + (myVertical * myGravity) + 'px'
+}
+
+
+
+   // global functions here
+function myAuto(){
+  clearInterval(myClock)
+  myTimer02 = setInterval(function(){
+      myDoGravity()
+      myCheckHit()     // checks for all collisions
+  }, 100)
+
+}
+
 
 function myCheckHit(){
 
-   if ( myHitOther('myPlayer','myWall01') ){
+   if ( myHitOther('myImg01','myImg02') ){
        //alert('you lose')
-      document.getElementById('myPlayer').style.left = '20px'
+      document.getElementById('myImg01').style.left = '20px'
+      document.getElementById('myImg01').style.top = '60px'
    }   
    
-  if (myHitOther('myPlayer','myWall02')){
-
-   if (myVelocity >= 0){
-      document.getElementById('myPlayer').style.top = '320px';
-      myVelocity = 0;
-      myOnGround = true;
-   }
-}
-
+   if ( myHitOther('myImg01','myImg03') ){
+       //alert('you lose')
+      document.getElementById('myImg01').style.left = '20px'
+      document.getElementById('myImg01').style.top = '60px'
+   }   
    
 
 
    // YOU WIN and go to next level!
 
-   if ( myHitOther('myPlayer','myGoal') ){
+   if ( myHitOther('myImg01','myImg04') ){
        alert('You Win, now go to the next level')
-      document.getElementById('myPlayer').style.left = '20px'
+      document.getElementById('myImg01').style.left = '20px'
       location = 'https://www.google.ca'
    }
 
    // more if statements here
-}
-function myWASD() {
 
-   if (event.key == 'd') {  // d = go right
-      document.getElementById('myPlayer').style.left =
-      parseInt(document.getElementById('myPlayer').style.left) + 10 + 'px'
-   }
-
-   if (event.key == 's') {  // s = go down
-      document.getElementById('myPlayer').style.top =
-      parseInt(document.getElementById('myPlayer').style.top) + 10 + 'px'
-   }
-
-   if (event.key == 'a') {  // a = go left
-      document.getElementById('myPlayer').style.left =
-      parseInt(document.getElementById('myPlayer').style.left) - 10 + 'px'
-   }
-   
-   if (event.key == ' ' && myOnGround == true){
-         myVelocity = myJump;
-         myOnGround = false;
-      }
-   myCheckHit()
- }
-
-function myDoGravity(){
-
-   let player = document.getElementById('myPlayer');
-
-   myVelocity = myVelocity + myGravity;
-
-   player.style.top =
-      parseInt(player.style.top) + myVelocity + 'px';
-
-   myOnGround = false;
-
-   myCheckHit();
 }
 
-function myAuto(){
-
-      clearInterval(myClock);
-
-      myClock = setInterval(function(){
-         myDoGravity();
-      }, 30);
-   }
 
 </script>
 
-<body id="myBody"
-      onload="myAuto()"
-      onkeydown="myWASD()"
-      style="background-repeat:repeat; background-size:80%"
-      background="https://cdn.mos.cms.futurecdn.net/4ucddmnJvEmybbdtndwgk-1920-80.jpg">
 
-
-
-<h1 align=center><font color=red>t2a24-maze-fred.html</font></h1>
 
 
 <input type=button value="Auto Background Left" onclick="{
@@ -130,19 +104,19 @@ function myAuto(){
 
 
 <input type=button value="Right" onTouchStart="{this.click(); event.preventDefault();}" onclick="{
-  document.getElementById('myPlayer').style.left = parseInt(document.getElementById('myPlayer').style.left) + 10 + 'px'
+  document.getElementById('myImg01').style.left = parseInt(document.getElementById('myImg01').style.left) + 10 + 'px'
   myCheckHit()     // checks for all collisions
 }">
 
 <input type=button value="Down" onTouchStart="{this.click(); event.preventDefault();}" onclick="{
-  document.getElementById('myPlayer').style.top = parseInt(document.getElementById('myPlayer').style.top) + 10 + 'px'
+  document.getElementById('myImg01').style.top = parseInt(document.getElementById('myImg01').style.top) + 10 + 'px'
   myCheckHit()     // checks for all collisions
 }"><br><br>
 
 
 
 
-<img id="myPlayer" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnd9eh0rRAERWMAsGH0DYnDydarC1Sal6z1XVqRJxA7MzL77MD08cgzax8JQrMfwf_TSs6quRAxFLGA2PAc6WP0k4e3SQ2zECZc9FNgpgO&s=10"  style="position:absolute; width:100px; height:80px; left: 50px; top:190px;">
-<img id="myWall01" src="https://images.photowall.com/products/52172/red-brick-wall.jpg?h=699&q=85"  style="position:absolute; width:10px; height:200px; left:350px; top:90px;">
-<img id="myWall02" src="https://torlys.com/wp-content/uploads/2025/09/HCU-EXPP312-A-scaled.jpg"  style="position:absolute; width:200px; height:10px; left:10px; top:400px;">
-<img id="myGoal" src="https://digital.loblaws.ca/PCX/20043212001_KG/en/1/20043212001_en_front_250.png"  style="position:absolute; width:100px; height:80px; left:800px; top:400px;">
+<img id="myImg01" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdYBPQD4Fj2bIBGxlY3KsYkGa2aX9qf1uQC-VWfEj9YQ&s=10"  style="position:absolute; width:100px; height:80px; left: 50px; top:190px;">
+<img id="myImg02" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4qTBnYT9DhdmT_fuwXS3lOd_SHESdCf3FBp3A5re8oQ&s=10"  style="position:absolute; width:10px; height:200px; left:350px; top:90px;">
+<img id="myImg03" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4qTBnYT9DhdmT_fuwXS3lOd_SHESdCf3FBp3A5re8oQ&s=10"  style="position:absolute; width:200px; height:10px; left:500px; top:400px;">
+<img id="myImg04" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRI3kmbH9LwwtwfqpJlOGcD1q3LpujThnAUnDtdsGLykw&s=10"  style="position:absolute; width:100px; height:80px; left:800px; top:400px;">
