@@ -35,7 +35,7 @@ function myCheckHit(){
       document.getElementById('myPlayer').style.left = '20px'
    }   
    
-  if (myHitOther('myPlayer','myWall02')){
+  if (myHitOther('myPlayer','myFloor01')){
 
    if (myVelocity >= 0){
       document.getElementById('myPlayer').style.top = '320px';
@@ -44,9 +44,32 @@ function myCheckHit(){
    }
 }
 
-   
+if (myHitOther('myPlayer','myFloor02')){
 
+   if (myVelocity >= 0){
+      document.getElementById('myPlayer').style.top = '520px';
+      myVelocity = 0;
+      myOnGround = true;
+   }
+}
 
+if (myHitOther('myPlayer','myFloor03')){
+
+   if (myVelocity >= 0){
+      document.getElementById('myPlayer').style.top = '420px';
+      myVelocity = 0;
+      myOnGround = true;
+   }
+}
+
+if (myHitOther('myPlayer','myFloor04')){
+
+   if (myVelocity >= 0){
+      document.getElementById('myPlayer').style.top = '420px';
+      myVelocity = 0;
+      myOnGround = true;
+   }
+}
    // YOU WIN and go to next level!
 
    if ( myHitOther('myPlayer','myGoal') ){
@@ -143,6 +166,15 @@ function myAuto(){
 
 
 <img id="myPlayer" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnd9eh0rRAERWMAsGH0DYnDydarC1Sal6z1XVqRJxA7MzL77MD08cgzax8JQrMfwf_TSs6quRAxFLGA2PAc6WP0k4e3SQ2zECZc9FNgpgO&s=10"  style="position:absolute; width:100px; height:80px; left: 50px; top:190px;">
-<img id="myWall01" src="https://images.photowall.com/products/52172/red-brick-wall.jpg?h=699&q=85"  style="position:absolute; width:10px; height:200px; left:350px; top:90px;">
-<img id="myWall02" src="https://torlys.com/wp-content/uploads/2025/09/HCU-EXPP312-A-scaled.jpg"  style="position:absolute; width:200px; height:10px; left:10px; top:400px;">
+
+<img id="myWall01" src="https://images.photowall.com/products/52172/red-brick-wall.jpg?h=699&q=85"  style="position:absolute; width:10px; height:200px; left:350px; top:150px;">
+
+<img id="myFloor01" src="https://torlys.com/wp-content/uploads/2025/09/HCU-EXPP312-A-scaled.jpg"  style="position:absolute; width:200px; height:10px; left:10px; top:400px;">
+
+<img id="myFloor02" src="https://torlys.com/wp-content/uploads/2025/09/HCU-EXPP312-A-scaled.jpg"  style="position:absolute; width:200px; height:10px; left:250px; top:600px;">
+
+<img id="myFloor03" src="https://torlys.com/wp-content/uploads/2025/09/HCU-EXPP312-A-scaled.jpg"  style="position:absolute; width:150px; height:10px; left:750px; top:500px;">
+
+<img id="myFloor04" src="https://torlys.com/wp-content/uploads/2025/09/HCU-EXPP312-A-scaled.jpg"  style="position:absolute; width:150px; height:10px; left:500px; top:500px;">
+
 <img id="myGoal" src="https://digital.loblaws.ca/PCX/20043212001_KG/en/1/20043212001_en_front_250.png"  style="position:absolute; width:100px; height:80px; left:800px; top:400px;">
